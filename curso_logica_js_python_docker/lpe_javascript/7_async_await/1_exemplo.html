@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 1 - Async/Await</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+       <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exemplo 1 - Executando Async/Await!</h2>
+
+        <button type="submit" class="btn success" id="btn_inciar" onclick="fazerPedido()">Iniciar</button>
+        <p id="msg_exibir"></p>
+    </main>
+
+    <script>
+        const msg = document.getElementById("msg_exibir")
+
+        async function processarPedido() {
+            msg.innerHTML += "Iniciando os Preparos!<br>"
+
+            //Simula o processamento demorado!
+            setTimeout(() => {
+                msg.innerHTML += "Comida finalizada, pode entregar!<br>"
+            }, 2000)
+
+            //for(let i = 0; i < 2000; i++){
+            // }
+            // msg.innerHTML += "Comida Finalizado, pode entregar!<br>"
+        }
+
+        async function iniciarPedido() {
+            msg.innerHTML += "Enviando pedido para COZINHA!<br>"
+            await processarPedido()
+            msg.innerHTML += "Pedido pronto. Chamar o CLIENTE!<br>"
+        }
+        function fazerPedido() {
+            msg.innerHTML += "Pedido em preparo!<br>"
+            iniciarPedido()
+            // msg.innerHTML =msg.innerHTML + "Cliente pode retirar!<br>"
+            msg.innerHTML += "Cliente pode retirar!<br>"
+        }
+    </script>
+</body>
+
+</html>

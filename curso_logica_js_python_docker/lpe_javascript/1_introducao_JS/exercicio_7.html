@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercício 7</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header class="header-main">
+      <a href="index.html">
+        <h1>Lógica de programação com JavaScript</h1>
+      </a>
+    </header>
+
+    <main class="main-content">
+      <h2>Exemplo 7</h2>
+      <p>
+        Crie um elemento select com três opções, como "Vermelho", "Azul" e
+        "Verde". No atributo (evento) onchange desse elemento, adicione um
+        comando JavaScript que exiba um alert() para informar qual cor foi
+        selecionada. A mensagem do alert() deve mostrar o valor da opção que o
+        usuário escolheu.
+      </p>
+      <div class="form-column-item">
+        <div class="form-group">
+          <label for="example3">Escolha uma opção</label>
+          <select id="example3" onchange="mudarCor(this.value)">
+            <option value="null">Selecione uma cor</option>
+            <option value="Amarelo">Amarelo</option>
+            <option value="Azul">Azul</option>
+            <option value="Verde">Verde</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn success" onclick="mostrarMensagem()">
+        Mostrar
+      </button>
+    </main>
+    <script>
+      let corAtual = null;
+      function mudarCor(corSelecionada) {
+        corAtual = corSelecionada;
+        alert(`A cor selecionada foi: ${corSelecionada}`);
+      }
+      function mostrarMensagem() {
+        alert(`Botão acionado
+        A cor selecionada foi: ${corAtual}`);
+      }
+    </script>
+  </body>
+</html>

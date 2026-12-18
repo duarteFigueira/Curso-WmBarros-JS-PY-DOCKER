@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 1 </title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 1 - Laço de Repetição FOR</h2>
+        <div class="form-group">
+            <label for="frase">Digite a frase</label>
+            <input type="text" id="frase" placeholder="Digite aqui">
+        </div>
+        <div class="form-group">
+            <label for="qtd">Digite a quantidade de Repetições</label>
+            <input type="text" id="qtd" placeholder="Digite aqui">
+        </div>
+        <button type="submit" class="btn success" id="btn_repetir">Repetir</button>
+
+        <p id="msg_for"></p>
+    </main>
+    <script>
+        const btnRepetir = document.getElementById("btn_repetir")
+        const msgFor = document.getElementById("msg_for")
+
+        btnRepetir.addEventListener("click", () => {
+            const frase = document.getElementById("frase").value.trim()
+            const qtd = parseInt(document.getElementById("qtd").value.trim())
+
+            if (isNaN(qtd) || qtd <= 0) {
+                msgFor.innerHTML = "Digite apenas caracteres numéricos MAIORES que 0!"
+                return
+            } else {
+                let resultado = ""
+                for (let i = 1; i <= qtd; i++) {
+                    resultado = resultado + `${frase}<br>`
+                }
+                msgFor.innerHTML = resultado
+            }
+        })
+    </script>
+</body>
+
+</html>

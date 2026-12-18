@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercício 1 - Validar Assunto, Mensagem e Telefone</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Logica de Programação com JavaScript Nativo</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>1º Exercício - Validar Campos e Dados e Formulários</h2>
+        <div class="form-group>">
+            <p>
+                Crie um formulário HTML com um input de texto “Assunto”, um textarea
+                “Mensagem” e um input de texto “Telefone”, além de um botão “Validar
+                Campos”. Utilize addEventListener para associar a ação ao botão. A
+                função deverá verificar, na ordem, se Assunto está vazio, depois
+                Mensagem e por último Telefone. Ao encontrar campo vazio, exibir
+                alert(), limpar o campo, focar no mesmo e interromper. Se todos
+                estiverem preenchidos, exibir um alert() informando que os campos
+                foram validados corretamente.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="assunto">Digite o assunto:</label>
+            <input type="text" id="assunto" placeholder="Digite o Assunto aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="mensagem">Digite sua Mensagem:</label>
+            <textarea id="mensagem" placeholder="Digite a sua Mensagem aqui..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="telefone">Digite seu telefone para contato:</label>
+            <input type="text" id="telefone" placeholder="Digite seu telefone (xx) xxxxx-xxxx..." />
+        </div>
+
+        <button type="submit" id="btn_validar" class="btn success">
+            Validar Dados
+        </button>
+    </main>
+
+    <script>
+        const btnvalidarDados = document.getElementById("btn_validar");
+
+        btnvalidarDados.addEventListener("click", () => {
+            // Variaveis para capturar o CAMPOS DE DADOS!
+            const campoAssunto = document.getElementById("assunto");
+            const msg = document.getElementById("mensagem");
+            const tel = document.getElementById("telefone");
+
+            // Variáveis para receber os DADOS digitados nos Inputs!
+            const assunto = campoAssunto.value.trim();
+            const mensagem = msg.value.trim();
+            const telefone = tel.value.trim();
+
+            if (assunto === "") {
+                alert("Por favor preencha o campo obrigatório Assunto");
+                campoAssunto.value = "";
+                campoAssunto.focus();
+            } else if (mensagem === "") {
+                alert("Por favor preencha o campo obrigatório MENSAGEM");
+                msg.value = "";
+                msg.focus();
+            } else if (telefone === "") {
+                alert("Por favor preencha o campo obrigatório TELEFONE!");
+                tel.value = "";
+                tel.focus();
+            } else if (isNaN(telefone)) {
+                alert("Digite apenas caracteres NUMÉRICOS!");
+                tel.value = "";
+                tel.focus();
+            } else {
+                alert("Todos os Campos foram Validados com Sucesso");
+                campoAssunto.value = "";
+                msg.value = "";
+                tel.value = "";
+            }
+        });
+    </script>
+</body>
+
+</html>

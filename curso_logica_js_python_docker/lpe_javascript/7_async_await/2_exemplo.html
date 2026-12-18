@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 1 - Async/Await</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exemplo 1 - Executando Async/Await!</h2>
+        <div>
+            <label for="nome_usuario">Digite seu nome:</label>
+            <input type="text" id="nome_usuario" placeholder="Digite aqui...">
+        </div>
+        <div>
+            <label for="email_usuario">Digite seu E-mail:</label>
+            <input type="text" id="email_usuario" placeholder="Digite aqui...">
+        </div>
+        <br>
+        <button type="submit" class="btn success" id="btn_mostrar" onclick="mostrarDadosDigitados()">Mostrar</button>
+        <p id="msg_exibir"></p>
+    </main>
+
+    <script>
+
+        // Captura e indentificação do elemento da página HTML(Botão)!
+        const btnMostrar = document.getElementById("btn_mostrar")
+        const msg = document.getElementById("msg_exibir")
+
+        // Function restrita (privada) Javascript para execução de uma tarefa do Botão!
+        btnMostrar.addEventListener("click", mostrarDadosDigitados)
+
+        async function processarDados() {
+            msg.innerHTML += "Processando dados digitados... Aguarde!<br>"
+
+            return new Promise((resolve) => {
+                //Simula processamento demorado!
+                setTimeout(() => {
+                    msg.innerHTML += "Dados processados com sucesso!"
+
+                    resolve()
+                }, 2000)
+            })
+        }
+
+        async function iniciarProcesso() {
+            msg.innerHTML += "Iniciando captura de Informações!<br>"
+            await processarDados()
+            msg.innerHTML += "Processo finalizado.<br>"
+        }
+
+        async function mostrarDadosDigitados() {
+            const nomeUsuario = document.querySelector("#nome_usuario").value
+            const emailUsuario = document.querySelector("#email_usuario").value
+
+            msg.innerHTML += "Capturando os dados do usuário!<br>"
+            await iniciarProcesso()
+            alert("Nome Completo: " + nomeUsuario + "\nE-mail do Usuário: " + emailUsuario)
+        }
+    </script>
+</body>
+
+</html>

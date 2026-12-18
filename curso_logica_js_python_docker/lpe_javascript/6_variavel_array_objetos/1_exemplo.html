@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 1 </title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 1 - Variavel Array. </h2>
+
+        <div class="form-group">
+            <label for="nome_usuario">Digite o nome completo:</label>
+            <input type="text" id="nome_usuario" placeholder="Digite aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="idade_usuario">Digite sua Idade:</label>
+            <input type="text" id="idade_usuario" placeholder="Digite aqui...">
+        </div>
+
+        <button type="submit" class="btn success" id="btn_adicionar">Adicionar</button>
+        <button type="submit" class="btn success" id="btn_exibir">Exibir</button>
+        <button type="submit" class="btn success" id="btn_exibir_18">Exibir maior que 18 anos!</button>
+
+        <p id="msg_permissao"></p>
+    </main>
+    <script>
+        const btnExibir = document.getElementById("btnExibir")
+        const btnAdicionar = document.getElementById("btnAdicionar")
+        const btnExibir_18 = document.getElementById("btnExibir18")
+        const nomeInput = document.getElementById("nome_usuario")
+        const idadeInput = document.getElementById("idade_usuario")
+
+        const msg = document.getElementById("msg_permissao")
+
+        let nomes = []
+        let idades = []
+
+        btnAdicionar.addEventListener("click", () => {
+            nomes.push(nomeInput.value)
+            nomeInput.value = ""
+            idades.push(idadeInput.value)
+            idadeInput.value = ""
+        })
+
+        btnExibir.addEventListener("click", () => {
+            let nome_exibir = ""
+
+            for (let i = 0; i < nomes.length; i++) {
+                nome_exibir = `${nome_exibir}<br>${nomes[i]}, idade: ${idades[i]}`
+            }
+            msg.innerHTML = nome_exibir
+        })
+
+        btnExibir_18.addEventListener("click", () => {
+            let nome_exibir = ""
+
+            for (let i = 0; i < nomes.length; i++) {
+
+                if (idades[i] >= 18) {
+                    nome_exibir = `${nome_exibir}<br>${nomes[i]}, idade ${idades[i]}`
+                }
+            }
+            msg.innerHTML = nome_exibir
+        })
+
+
+
+
+    </script>
+</body>
+
+</html>

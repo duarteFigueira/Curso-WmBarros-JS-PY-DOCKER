@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 3 </title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 3 - DO WHILE </h2>
+        <p> Tente adivinhar o número secreto entre 1 a 10! COM DO WHILE</p>
+        <button type="submit" class="btn success" id="btn_iniciar">Iniciar Jogo</button>
+    </main>
+    <script>
+        const numeroSecreto = 7
+
+        const btnIniciar = document.getElementById("btn_iniciar")
+
+        btnIniciar.addEventListener("click", () => {
+            let qtdTentativas = 0
+            let palpite = 0
+
+            do {
+                qtdTentativas++
+                palpite = parseInt(prompt("Digite um número"))
+
+                if (palpite == numeroSecreto) {
+                    alert(`Acertou em ${qtdTentativas} tentativas!`)
+                } else {
+                    alert("ERROU! TENTE NOVAMENTE!")
+                }
+
+            }
+            while (palpite != numeroSecreto) {
+
+            }
+
+
+        })
+    </script>
+</body>
+
+</html>
+
+</html>

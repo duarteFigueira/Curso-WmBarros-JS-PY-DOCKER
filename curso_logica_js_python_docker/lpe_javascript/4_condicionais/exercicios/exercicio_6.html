@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercicio 6</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+
+<body>
+  <header class="header-main">
+    <a href="../index.html">
+      <h1>Lógica de programação com JavaScript</h1>
+    </a>
+  </header>
+  <main class="main-content">
+    <h2>Exercício 6 - Classificação de idade em faixa etária!</h2>
+
+    <div class="form-group">
+      <label for="idade">Digite sua idade:</label>
+      <input type="text" id="idade" placeholder="Digite sua idade...">
+    </div>
+    <button type="submit" class="btn success" id="btn_classificar">Classificar Idade</button>
+    <p id="resultado_idade"></p>
+  </main>
+  <script>
+    const btnClassificar = document.getElementById("btn_classificar")
+    const resultadoIdade = document.getElementById("resultado_idade")
+    btnClassificar.addEventListener("click", () => {
+
+      const idade = document.getElementById("idade").value.trim()
+
+      if (idade === "") {
+        alert("Preencher o campo obrigatório IDADE!")
+        idade.value = ""
+        idade.focus()
+      } else if (isNaN(idade)) {
+        alert("Preencha somente com caracteres numéricos!")
+        idade.value = ""
+        idade.focus()
+      } else {
+        if (Number(idade) < 12) {
+          resultadoIdade.innerHTML = "Criança!"
+          resultadoIdade.style.color = "blue"
+        } else if (Number(idade) >= 12 && Number(idade) < 18) {
+          resultadoIdade.innerHTML = "Adolescente!"
+          resultadoIdade.style.color = "orange"
+        } else if (Number(idade) >= 18 && Number(idade) < 60) {
+          resultadoIdade.innerHTML = "Adulto!"
+          resultadoIdade.style.color = "green"
+        } else {
+          resultadoIdade.innerHTML = "Idoso"
+          resultadoIdade.style.color = "purple"
+        }
+      }
+    })
+  </script>
+</body>
+
+</html>

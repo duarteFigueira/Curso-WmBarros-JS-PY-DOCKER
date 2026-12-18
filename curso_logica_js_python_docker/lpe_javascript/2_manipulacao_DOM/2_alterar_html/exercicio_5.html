@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 5</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    
+    <main>
+        <main class="main-content">
+        <h2>Exercício 5 - Alterar o HTML</h2>
+        <h3>
+            Crie um parágrafo HTML com o texto “Texto original”. 
+            Adicione um botão com o texto “Alterar Texto” e utilize addEventListener para associar a ação ao botão.
+            A função deverá alterar o conteúdo do parágrafo para “O texto foi alterado com sucesso!”.  
+        </h3>            
+        <p id="change_text"> Texto Original</p>
+        
+        <button type="submit" id="btn_change" class="btn success">Alterar Texto com innerHTML</button>
+        <button type="submit" id="btn_change_text" class="btn success">Alterar Texto com textContent</button>
+        <br><br>
+        <button type="submit" id="btn_return" class="btn success">Retornar ao Texto original</button>
+        
+    </main>
+
+    <script>
+        // 1. Seleciona os elementos no HTML
+        const text = document.getElementById("change_text")
+        const btnresetText = document.getElementById("btn_return")
+        const btnchangeText = document.getElementById("btn_change_text")        
+        const btnChange = document.getElementById("btn_change")
+
+        // 2. Adiciona o evento de clique
+        btnChange.addEventListener("click", () => {
+            // 3. Altera o conteúdo usando innerHTML(reconhece tags HTML)
+            text.innerHTML = "O texto foi alterado com <strong>sucesso</strong>!"
+            // 4. Altera o conteúdo do parágrafo com "textContent"
+            // text.textContent = "O texto foi alterado com sucesso!";
+        })
+        
+        btnchangeText.addEventListener("click", () => {
+            // 3. Altera o conteúdo usando innerHTML
+            //text.innerHTML = "O texto foi alterado com <strong>sucesso</strong>!"
+            // 4. Altera o conteúdo do parágrafo com "textContent"
+             text.textContent = "O texto foi alterado com sucesso!";
+        })
+        
+        btnresetText.addEventListener("click", () => {
+            //5. Retorna o texto ao original
+            text.innerHTML = "Texto Original"
+        })
+        
+    </script>
+
+</body>
+</html>

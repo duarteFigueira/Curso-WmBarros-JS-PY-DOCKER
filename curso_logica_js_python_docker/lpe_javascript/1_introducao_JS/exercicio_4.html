@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercicio 4</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="header-main">
+      <a href="index.html"><h1>Lógica de programação com JavaScript</h1></a>
+    </header>
+    <main class="main-content">
+      <h2>Exercício 4</h2>
+      <p>
+        Este exercício simula a baixa de um produto em estoque após uma venda.
+        Ele exibe a quantidade atual do produto, informa sobre a venda e mostra
+        a quantidade restante em estoque.
+      </p>
+      <div class="module-list">
+        <a href="exercicio_2.html">Mostrar a mensagem novamente!</a>
+      </div>
+    </main>
+    <script>
+      const produto = "Notebook";
+      let produtoQtd = 10;
+      alert("Produto: " + produto + " -  Quantidade em estoque: " + produtoQtd);
+      produtoQtd = 7;
+      alert("Foram vendidos 3 itens do produto " + produto);
+      alert("Quantidade atual em estoque do produto " + produto + " é de: " + produtoQtd);
+    </script>
+  </body>
+</html>

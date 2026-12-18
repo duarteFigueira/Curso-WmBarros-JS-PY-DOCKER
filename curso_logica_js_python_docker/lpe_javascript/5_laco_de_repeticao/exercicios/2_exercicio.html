@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 2 </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exercicio 2 - Contagem </h2>
+        <div class="form-group">
+            <label for="numero">Digite um Numero:</label>
+            <input type="text" id="numero" placeholder="Digite aqui...">
+        </div>
+        <button type="button" class="btn success" id="btn_contar">Iniciar Contagem</button>
+        <p id="msg"></p>
+        
+    </main>
+    <script>
+        const btnContar = document.getElementById("btn_contar")
+        const msg = document.getElementById("msg")
+
+        btnContar.addEventListener("click", () => {
+            const numero = document.getElementById("numero").value 
+
+            if (isNaN(numero) || Number(numero) === ""){
+                msg.innerHTML = "Preencha o campo obrigatório com apenas caracteres Numéricos!"
+            }else {
+                let resultado_final = ""
+
+                for(let i=0; i <= numero; i++){
+                    resultado_final += `${i}<br>`
+                }
+                msg.innerHTML = resultado_final
+            }
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 3 </title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header-main">
+     <a href="index.html"><h1>Lógica de programação com JavaScript</h1></a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 3 </h2> 
+        <div class="form-column-item">
+            <div class="form-group">
+                <label for="example3">Escolha uma opção</label>
+                <select id="example3" onchange="mudarCidade(this.value)">
+                    <option value="Londrina">Londrina</option>
+                    <option value="Santos">Santos</option>
+                </select>
+            </div>
+        </div>    
+            <button type="submit" class="btn success" onclick="mostrarMensagem()">Mostrar</button>
+    </main>
+    <script>
+        //const nomeUsuario = "Gustavo";
+        //let cidadeAtual = "Londrina";
+        //let novaCidade = "Santos";
+        //alert("A pessoa " + nomeUsuario + " mora na cidade " + cidadeAtual + "!");
+        //cidadeAtual = novaCidade;
+        //alert("Agora a pessoa " + nomeUsuario + " mudou. Sua cidade atual é: " + cidadeAtual);
+
+        //const nomeUsuario = "Gustavo Duarte";
+        //let cidadeAtual = "Londrina";
+        //alert("A pessoa " + nomeUsuario + " mora na cidade " + cidadeAtual + "!");
+        //cidadeAtual = "Santos";
+        //alert("Agora a pessoa " + nomeUsuario + " mudou. Sua cidade atual é: " + cidadeAtual);
+
+        const nomeUsuario = "Gustavo Duarte";
+        let cidadeAtual = "Londrina";
+        function mudarCidade(novaCidade) {
+            cidadeAtual = novaCidade;
+            alert("A pessoa " + nomeUsuario + " mora na cidade " + cidadeAtual);
+        }
+        function mostrarMensagem() {
+            alert("Agora a pessoa " + nomeUsuario + " escolheu a cidade: " + cidadeAtual);
+        }
+    </script>
+    
+    
+    
+
+
+</body>
+</html>

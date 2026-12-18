@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Async/Await</title>
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 1 - Simulador de Download!</h2>
+        <br>
+        <button type="submit" class="btn success" id="btn_iniciar">Iniciar Download!</button>
+        <p id="msg_exibir"></p>
+    </main>
+
+    <script>
+
+        // Captura e indentificação do elemento da página HTML(Botão)!
+        const btnIniciar = document.getElementById("btn_iniciar")
+        const msg = document.getElementById("msg_exibir")
+
+
+        async function processarDownload() {
+            msg.innerHTML += "Iniciando Download... Aguarde!<br>"
+
+
+            //Simula Download demorado!
+            setTimeout(() => {
+                msg.innerHTML += "Download concluido!"
+            }, 2000)
+        }
+
+        async function iniciarDownload() {
+            msg.innerHTML += "Enviando solicitação...<br>"
+            await processarDownload()
+            msg.innerHTML += "Aguardando finalizar...<br>"
+        }
+
+        function fazerAcao() {
+            msg.innerHTML = ""
+            iniciarDownload()
+            // Ezecuta sem esperar finalizar o processo!
+            msg.innerHTML += "Agilizei!<br>"
+        }
+
+        // Evento do botão
+        btnIniciar.addEventListener("click", fazerAcao)
+    </script>
+</body>
+
+</html>

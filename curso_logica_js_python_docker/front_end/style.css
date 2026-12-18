@@ -1,0 +1,90 @@
+/* 1rem - 16px: Melhor unidade de medida para responsividade. */
+/* Formatação de Estrutura para o Responsivo: Flexbox (flex) e grid */
+
+/* padding: Espaçamento interno de toda TAG HTML.*/
+/* margin: Espaçamento externo de toda TAG HTML. */
+/* border: Linha que separa padding e margin de toda TAG HTML.*/
+
+body{
+    padding: opx;
+    margin: 0px;
+    border: 0px;
+    font-family: Tahoma;
+
+}
+
+h2{
+    margin: 0px;
+}
+
+/* Formatação por ID */
+#topo{
+    padding: 34px;
+    background-color: #000076;
+    color: #fff;
+    text-align: center;
+}
+
+#container{
+    color: #ffffff;
+    background: #000076;
+    background: linear-gradient(90deg, #000076 0%, #0000ff 100%);
+    padding: 34px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+#final{
+    font-size: 12px;
+    padding: 34px 0px;
+    background-color: #000076;
+    color: #fff;
+    text-align: center;
+}
+
+/* Formatação por CLASS */
+
+.box-text{
+    background-color: #fff;
+    color: #020024;
+    border-radius: 4px;
+    padding: 1rem;
+    margin-bottom: 18px;
+    box-shadow: 2px 2px 6px #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.title{
+    width: 100%;
+    padding: 6px;
+    border-radius: 4px;
+    background-color: #020024;
+    color: #fff;
+}
+.align{
+    text-align: center;
+}
+
+/* Função Nativa CSS de Responsividade */
+
+@media screen and (max-width: 768px){
+    #container{
+        padding: 50px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+@media screen and (max-width: 400px){
+    #container{
+        padding: 50px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 2 - Calcular valores</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 2 - Calcular valores</h2>
+        <div class="form-columns">
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="first_number">Primeiro Numero</label>
+                    <input type="text" id="first_number" placeholder="Digite o primeiro numero ...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="second_number">Segundo Numero</label>
+                    <input type="text" id="second_number" placeholder="Digite o segundo numero ...">
+                </div>
+            </div>
+        </div>
+        <button type="submit" id="btn_multipliar" class="btn success">Multiplicar</button>
+        <button type="submit" id="btn_dividir" class="btn success">Dividir</button>
+        <button type="submit" id="btn_subtrair" class="btn success">Subtrair</button>
+        <button type="submit" id="btn_somar" class="btn success">Somar</button>
+        <p id="msg"></p>
+    </main>
+    <script>
+        const btnMultiplicar = document.getElementById("btn_multipliar");
+        const btnDividir = document.getElementById("btn_dividir");
+        const btnSubtrair = document.getElementById("btn_subtrair");
+        const btnSomar = document.getElementById("btn_somar");
+        const msgShow = document.getElementById("msg");
+
+        let firstNumber
+        let secondNumber
+        let result
+
+        btnDividir.addEventListener("click", () => {
+            firstNumber = document.getElementById("first_number").value;
+            secondNumber = document.getElementById("second_number").value;
+            result = firstNumber / secondNumber;
+            msgShow.innerHTML = `O resultado da soma é: ${result}`;
+            alert(`O resultado da divisão é: ${result}`);
+        });
+
+        btnMultiplicar.addEventListener("click", () => {
+            firstNumber = document.getElementById("first_number").value;
+            secondNumber = document.getElementById("second_number").value;
+            result = firstNumber * secondNumber;
+            msgShow.innerHTML = `O resultado da soma é: ${result}`;
+            alert(`O resultado da multiplicação é: ${result}`)
+        });
+
+        btnSubtrair.addEventListener("click", () => {
+            firstNumber = document.getElementById("first_number").value;
+            secondNumber = document.getElementById("second_number").value;
+            result = firstNumber - secondNumber;
+            msgShow.innerHTML = `O resultado da soma é: ${result}`;
+            alert(`O resultado da subtração é: ${result}`);
+        });
+
+        btnSomar.addEventListener("click", () => {
+            firstNumber = document.getElementById("first_number").value;
+            secondNumber = document.getElementById("second_number").value;
+            result = Number(firstNumber) + Number(secondNumber);
+            msgShow.innerHTML = `O resultado da soma é: ${result}`;
+            alert(`O resultado da soma é: ${result}`);
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exemplo 3 - Eventos em JavaScript</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 3 - Eventos em JavaScript</h2>
+        <div class="form-column-item">
+            <div class="form-group">
+                <label for="example3">Escolha uma opção</label>
+                <select id="example3" onchange="mudarValor(this.value)">
+                    <option value="A">Opção 1</option>
+                    <option value="B">Opção 2</option>
+                </select>
+            </div>
+        </div>    
+            <button type="submit" class="btn success" onclick="mostrarMensagem()">Mostrar</button>
+    </main>
+    <script>
+        function mudarValor(valorSelecionado) {
+            alert("O valor selecionado foi: " + valorSelecionado);
+        }
+        function mostrarMensagem() {
+            alert("Você clicou no botão!");
+        }
+    </script>
+</body>
+
+</html>

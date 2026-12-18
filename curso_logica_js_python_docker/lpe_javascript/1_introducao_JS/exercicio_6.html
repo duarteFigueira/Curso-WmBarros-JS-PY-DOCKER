@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercicio 6</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header class="header-main">
+      <a href="index.html">
+        <h1>Lógica de programação com JavaScript</h1>
+      </a>
+    </header>
+    <main class="main-content">
+      <h2>Exercício 6</h2>
+       <h3>Trabalhando com (alert) do JavaScript e concatenando variáveis, substituição de valores e realizando calculos com parâmetros.</h3>
+      <p>
+        Crie um botão em HTML. No atributo onclick (evento) desse botão, chame
+        uma função JavaScript, com o nome “somarComParametro”, passando o valor
+        fixo 10.5. Essa função deverá receber esse parâmetro. O comando
+        JavaScript dentro da função deverá somar o valor recebido por parâmetro
+        com o valor 20.5 e, por fim, exibir o resultado dessa soma em um
+        alert().
+      </p>
+      <div class="module-list">
+        <a href="exercicio_6.html">Mostrar calculo!</a>
+      </div>
+      <button type="submit" class="btn success" onclick="somarComParametro(10.5)">Calcular</button>
+    </main>
+    <script>      
+      // let num1 = 10.5;
+      // let num2 = 20.5;
+      // alert(`Aperte no botão para ver o resultado do calculo: ${num1} + ${num2}`);
+      // function somarComParametro() {
+        // let resultado = num1 + num2;
+        // alert(`O resultado da soma é: ${resultado}`);
+      //}
+
+      function somarComParametro(valor_numerico){
+        let soma = (valor_numerico + 20.5)
+
+        alert("A soma de " + valor_numerico + " + 20.5 é = " + soma)
+      }
+    </script>
+  </body>
+</html>

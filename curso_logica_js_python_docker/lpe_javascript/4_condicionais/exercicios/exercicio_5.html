@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercicio 5</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+
+<body>
+  <header class="header-main">
+    <a href="../index.html">
+      <h1>Lógica de programação com JavaScript</h1>
+    </a>
+  </header>
+  <main class="main-content">
+    <h2>Exercício 5 - Conversor de temperatura!</h2>
+
+    <div class="form-group">
+      <label for="temperatura">Digite aqui a temperatura:</label>
+      <input type="text" id="temperatura" placeholder="Digite Aqui..." />
+    </div>
+
+    <div class="form-group">
+      <label for="opcao_conversao">Selecione a Conversão:</label>
+      <select id="opcao_conversao">
+        <option value="">Selecione:</option>
+        <option value="CF">CF</option>
+        <option value="FC">FC</option>
+      </select>
+    </div>
+    <button type="submit" class="btn success" id="btn_converter">Converter temperatura</button>
+
+    <p id="resultado_temp"></p>
+  </main>
+  <script>
+    const btnConverter = document.getElementById("btn_converter");
+    const resultadoTemp = document.getElementById("resultado_temp");
+
+    btnConverter.addEventListener("click", () => {
+      const temperatura = document.getElementById("temperatura").value.trim();
+      const opcaoConversao = document.getElementById("opcao_conversao").value.trim();
+
+      if (temperatura == "") {
+        alert("Preencher o campo temperatura");
+        temperatura.value = "";
+        temperatura.focus();
+      } else if (isNaN(temperatura)) {
+        alert("Porfavor preencha somente com carecteres numéricos!");
+        temperatura.value = "";
+        temperatura.focus();
+      } else if (opcaoConversao == "") {
+        alert("Por favor, selecione uma opção!");
+        opcaoConversao.focus();
+      } else {
+        let resultado;
+
+        if (opcaoConversao == "CF") {
+          resultado = (Number(temperatura) * 9/5) + 32;
+          resultadoTemp.innerHTML = `Resultado: ${resultado.toFixed(2)} ºF.`;
+
+          if (resultado >= 86) {
+            resultadoTemp.style.color = "red";
+          } else if (resultado <= 50) {
+            resultadoTemp.style.color = "blue";
+          } else {
+            resultadoTemp.style.color = "green";
+          }
+        } else if (opcaoConversao == "FC") {
+          resultado = (Number(temperatura) - 32) * 5/9
+          resultadoTemp.innerHTML = `Resultado: ${resultado.toFixed(2)} ºC.`
+
+          if (resultado >= 30) {
+            resultadoTemp.style.color = "red"
+          }else if (resultado <= 10) {
+            resultadoTemp.style.color = "blue" 
+          } else {
+            resultado.style.color ="green"
+          }
+        } 
+      }
+    })
+  </script>
+</body>
+
+</html>

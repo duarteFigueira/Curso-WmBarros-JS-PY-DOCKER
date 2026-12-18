@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercício 2 - Validar Solicitação de Pedido Online</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Logica de Programação com JavaScript Nativo</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>2º Exercício - Validar Solicitação de Pedido Online</h2>
+        <div class="form-group">
+            <p>
+                Crie um formulário HTML com os campos: “Nome do produto”,
+                “Quantidade”, “Nome do cliente”, “Endereço de entrega”, “CEP”, um
+                select “Forma de pagamento” (com opção inicial vazia “-- selecione
+                --”, e as demais opções: Cartão, PIX, Dinheiro) e um textarea
+                “Observações”. Adicione um botão com o texto “Enviar Pedido” e utilize
+                addEventListener para associar a ação ao botão. A função deverá
+                percorrer os campos na ordem, verificando se estão vazios, ao
+                encontrar um vazio, deverá exibir um alert(), limpar o campo, focar
+                nele e interromper. Caso todos estejam preenchidos, exibir um alert()
+                informando que o pedido foi validado com sucesso e mostrar o resumo
+                com todas as informações digitadas. Para cada informação, dê o “\n”.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="cliente">Digite o seu Nome:</label>
+            <input type="text" id="client_name" placeholder="Digite seu nome aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="product">Digite o Produto:</label>
+            <input type="text" id="product_name" placeholder="Digite o produto aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="quantidade">Digite a Quantidade:</label>
+            <input type="text" id="quantity" placeholder="Digite a quantidade aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="adress">Digite seu Endereço para entrega:</label>
+            <input type="text" id="address" placeholder="Digite seu endereço para entrega..." />
+        </div>
+
+        <div class="form-group">
+            <label for="cep">Digite seu CEP:</label>
+            <input type="text" id="CEP" placeholder="Digite seu CEP xxxxx-xxx..." />
+        </div>
+
+        <div class="form-column-item">
+            <div class="form-group">
+                <label for="example3">Forma de Pagamento</label>
+                <select id="pagamento">
+                    <option value="">Selecione a forma de pagamento</option>
+                    <option value="pix">Pix</option>
+                    <option value="crd">Cartão de Crédito</option>
+                    <option value="dbt">Cartão de Débito</option>
+                </select>
+            </div>
+        </div>    
+            <div class="form-group">
+                <label for="observacoes">Observações:</label>
+                <textarea id="observacoes" placeholder="Digite a sua Mensagem aqui..."></textarea>
+            </div>        
+        <button type="submit" id="btn_enviar_pedido" class="btn success">
+            Enviar Pedido
+        </button>
+    </main>
+
+    <script>
+        const btnenviarPedido = document.getElementById("btn_enviar_pedido");
+
+        btnenviarPedido.addEventListener("click", () => {
+            // Variaveis para capturar o CAMPOS DE DADOS!
+            const clientName = document.getElementById("client_name");
+            const productName = document.getElementById("product_name");
+            const quantityProduct = document.getElementById("quantity");
+            const clientAddress = document.getElementById("address");
+            const clientCEP = document.getElementById("CEP");
+            const formaPagamento = document.getElementById("pagamento");
+            const OBS = document.getElementById("observacoes");
+
+            // Variáveis para receber os DADOS digitados nos Inputs!
+            const client_name = clientName.value.trim();
+            const product_name = productName.value.trim();
+            const quantity = quantityProduct.value.trim();
+            const client_address = clientAddress.value.trim();
+            const client_cep = clientCEP.value.trim();
+            const forma_pagamento = formaPagamento.value.trim();
+            const obs_pedido = OBS.value.trim();
+
+            if (client_name === "") {
+                alert("Por favor preencha o campo obrigatório Nome!");
+                clientName.value = "";
+                clientName.focus();
+            } else if (product_name === "") {
+                alert("Por favor preencha o campo obrigatório Nome do Produto!");
+                productName.value = "";
+                productName.focus();
+            } else if (quantity === "") {
+                alert("Por favor preencha o campo obrigatório Quantidade!");
+                quantityProduct.value = "";
+                quantityProduct.focus();
+            } else if (isNaN(quantity)) {
+                alert("Digite apenas caracteres Numéricos!");
+                quantityProduct.value = "";
+                quantityProduct.focus();
+            } else if (client_address === "") {
+                alert("Por favor preencha o campo obrigatório Endereço!");
+                clientAddress.value = "";
+                clientAddress.focus();
+            } else if (client_cep === "") {
+                alert("Por favor preencha o campo obrigatório CEP!");
+                clientCEP.value = "";
+                clientCEP.focus();
+            } else if (isNaN(client_cep)) {
+                alert("Digite apenas caracteres Numéricos!");
+                clientCEP.value = "";
+                clientCEP.focus();
+            } else if (forma_pagamento === "") {
+                alert("Por favor selecione o campo obrigatório Forma de pagamento!");
+                formaPagamento.value = "";
+                formaPagamento.focus();
+            } else if (obs_pedido === "") {
+                alert("Por favor preencha o campo obrigatório Obs!");
+                OBS.value = "";
+                OBS.focus();
+            } else {
+                // Resumo do pedido utilizando \n
+                const resumo = `Pedido validado com sucesso!\n\n` +
+                    `Produto: ${product_name}\n` +
+                    `Quantidade: ${quantity}\n` +
+                    `Cliente: ${client_name}\n` +
+                    `Endereço: ${client_address}\n` +
+                    `CEP: ${client_cep}\n` +
+                    `Pagamento: ${forma_pagamento}\n` +
+                    `Observações: ${obs_pedido}`;
+
+                alert(resumo);
+            }
+        });
+    </script>
+</body>
+</html>

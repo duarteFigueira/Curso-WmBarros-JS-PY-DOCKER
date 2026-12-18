@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 3 </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exercicio 3 - Catálogo de Livros!</h2>
+
+        <div class="form-group">
+            <label for="titulo">Digite o titulo do livro:</label>
+            <input type="text" id="titulo_livro" placeholder="Digite aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="autor">Digite o autor do livro:</label>
+            <input type="text" id="autor_livro" placeholder="Digite aqui...">
+        </div>
+
+        <button type="submit" class="btn success" id="btn_adicionar">Adicionar Livro!</button>
+        <button type="submit" class="btn success" id="btn_exibir">Exibir Catálogo!</button>
+
+        <p id="msg_catalogo"></p>
+    </main>
+    <script>
+        const btnAdicionar = document.getElementById("btn_adicionar")
+        const btnExibir = document.getElementById("btn_exibir")
+        const tituloLivro = document.getElementById("titulo_livro")
+        const autorLivro = document.getElementById("autor_livro")
+        const msg = document.getElementById("msg_catalogo")
+        //Declarando variavel array global!
+        let catalogoLivros = []
+
+        btnAdicionar.addEventListener("click", () => {
+            let livro = {
+                titulo: tituloLivro.value,
+                autor: autorLivro.value
+            }
+
+            catalogoLivros.push(livro)
+            tituloLivro.value = ""
+            autorLivro.value = ""
+            tituloLivro.focus()
+            console.log(catalogoLivros)
+        })
+
+        btnExibir.addEventListener("click", () => {
+            let livros_exibir = ""
+
+            //laço de repetição foreach!
+            catalogoLivros.forEach(item => {
+                livros_exibir = `${livros_exibir}<br>Título: ${item.titulo}, Autor: ${item.autor}`
+            })
+            
+            msg.innerHTML = livros_exibir
+        })
+    </script>
+</body>
+
+</html>

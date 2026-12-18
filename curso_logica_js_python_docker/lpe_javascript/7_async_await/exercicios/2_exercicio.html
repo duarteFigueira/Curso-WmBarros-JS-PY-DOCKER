@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Async/Await</title>
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 2 - Verificar CEP!</h2>
+
+        <div class="form-group">
+            <label for="cep">Digite o CEP:</label>
+            <input type="text" id="cep" placeholder="Digite aqui...">
+        </div>
+        <br>
+        <button type="submit" class="btn success" id="btn_verificar">Verificar!</button>
+        <p id="status"></p>
+    </main>
+
+    <script>
+        const btnVerificar = document.getElementById("btn_verificar")
+        const status = document.getElementById("status")
+        const cep = document.getElementById("cep")
+
+        async function concluirCep() {
+            //Simula o processamento demorado!
+            setTimeout(() => {
+                status.innerHTML += "Consulta concluida!<br>"
+            }, 1500)
+        }
+
+        async function processarCep() {
+            status.innerHTML += "Consultando CEP...<br>"
+            await concluirCep()
+        }
+
+        async function iniciarVerificacao() {
+            status.innerHTML += "Enviando requisição...<br>"
+            await processarCep()
+            status.innerHTML += "Aguardando resposta...<br>"
+        }
+
+        function fazerAcao() {
+            const valorCep = cep.value
+            status.innerHTML = ""
+            iniciarVerificacao()
+
+            // Executa sem esperar finalizar o processo!
+            status.innerHTML += "Usuário pode continuar usando a página...<br>"
+        }
+
+        btnVerificar.addEventListener("click", fazerAcao)
+    </script>
+</body>
+
+</html>

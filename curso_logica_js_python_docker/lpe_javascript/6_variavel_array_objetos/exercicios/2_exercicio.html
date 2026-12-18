@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 1 </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exercicio 2 - Filtro de Alturas </h2>
+        
+        <div class="form-group">
+            <label for="altura">Digite sua Altura em CM</label>
+            <input type="text" id="altura_usuario" placeholder="Digite aqui...">
+        </div>
+
+        <button type="submit" class="btn success" id="btn_adicionar">Adicionar altura!</button>
+        <button type="submit" class="btn success" id="btn_exibir">Exibir maiores que 1,70!</button>
+        
+        <p id="msg_exibir"></p>
+    </main>
+    <script>
+        const btnAdicionar = document.getElementById("btn_adicionar")
+        const btnExibir = document.getElementById("btn_exibir")
+        const alturaUsuario = document.getElementById("altura_usuario")
+        const msg = document.getElementById("msg_exibir")
+
+        //declarando variavel array global
+        let alturas = []
+
+        btnAdicionar.addEventListener("click", () => {
+            alturas.push(alturaUsuario.value)
+            alturaUsuario.value = ""
+            alturaUsuario.focus()
+            console.log(alturas)
+        })
+
+        //Mostrando os dados dentro do elemento msg no HTML!
+        btnExibir.addEventListener("click", () => {
+            let alturas_exibir = ""
+
+            for( let i = 0; i < alturas.length; i++)
+            if (alturas[i] > 170) {
+                alturas_exibir = `${alturas_exibir}<br>${alturas[i]} cm`
+            }
+            msg.innerHTML = alturas_exibir
+        })
+    </script>
+</body>
+
+</html>

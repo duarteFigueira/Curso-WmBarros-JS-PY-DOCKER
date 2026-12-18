@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Pegando informações da cidade</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Logica de Programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 1 - Manipulação de DOM</h2>
+        <p>
+            Crie um formulário HTML com os seguintes campos: nome da cidade,
+            nome do estado e quantidade de habitantes. Adicione um botão com o
+            evento onclick que chame uma função JavaScript com o nome
+            “mostrarCidade”. A função deverá capturar o valor de cada campo do
+            formulário e exibi-los em um alert() com as informações concatenadas.
+            O conteúdo do alert() deve ser formatado para ter uma quebra de linha
+            para cada informação
+        </p>
+        <div class="form-group">
+            <label for="city">Digite a sua cidade:</label>
+            <input type="text" id="city" placeholder="Digite sua cidade aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="state">Digite o estado:</label>
+            <input type="text" id="state" placeholder="Digite o estado aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="population">Quantidade de Habitantes:</label>
+            <input type="text" id="population" placeholder="Digite a quantidade de habitantes...">
+        </div>
+        
+        <button type="submit" id="show_data" class="btn success" onclick="mostrarCidade()">Mostrar Dados</button>
+    </main>
+
+    <script>
+        function mostrarCidade(){
+          const cidade = document.getElementById("city").value
+          const estado = document.getElementById("state").value
+          const pop = document.getElementById("population").value
+          alert(`Cidade: ${cidade} \nEstado: ${estado} \nPopulação: ${pop}.`) 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exemplo 1 - Validando informações de cadastro</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Logica de Programação com JavaScript Nativo</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>1º Exemplo - Validar Campos e Dadps e Formulários</h2>
+
+        <div class="form-group">
+            <label for="user_name">Digite seu Nome Completo</label>
+            <input type="text" id="user_name" placeholder="Digite seu Nome aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="user_email">Digite seu E-mail:</label>
+            <input type="text" id="user_email" placeholder="Digite o seu E-mail aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="user_age">Digite sua Idade:</label>
+            <input type="text" id="user_age" placeholder="Digite a sua Idade aqui..." />
+        </div>
+
+        <button type="submit" id="btn_validar" class="btn success">
+            Validar Dados
+        </button>
+    </main>
+
+    <script>
+        // 2 == 2 - True
+        // 2 == '2' - True
+        // 2 === 2 - True
+        // 2 === '2' - False
+
+        const btnvalidarForm = document.getElementById("btn_validar");
+        const validarEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        btnvalidarForm.addEventListener("click", () => {
+            // Variaveis para capturar o CAMPOS DE DADOS!
+            const userName = document.getElementById("user_name");
+            const userEmail = document.getElementById("user_email");
+            const userAge = document.getElementById("user_age");
+
+            // Variáveis para receber os DADOS digitados nos Inputs!
+            const user_name = userName.value.trim();
+            const user_email = userEmail.value.trim();
+            const user_age = userAge.value.trim();
+
+            if (user_name === "") {
+                alert("Por favor preencha o campo obrigatório NOME!");
+                userName.value = "";
+                userName.focus();
+            } else if (user_email === "") {
+                alert("Por favor preencha o campo obrigatório E-MAIL!");
+                userEmail.value = "";
+                userEmail.focus();
+            } else if (!validarEmail.test(user_email)) {
+                alert("Por favor preencha corretamente o campo E-MAIL!");
+                userEmail.value = "";
+                userEmail.focus();
+            } else if (user_age === "") {
+                alert("Por favor preencha o campo obrigatório IDADE!");
+                userAge.value = "";
+                userAge.focus();
+            } else if (isNaN(user_age)) {
+                alert("Digite apenas caracteres NUMÉRICOS!");
+                userAge.value = "";
+                userAge.focus();
+            } else {
+                alert("Campos Validados com SUCESSO!");
+                userName.value = "";
+                userEmail.value = "";
+                userAge.value = "";
+                userName.focus();
+            }
+        });
+    </script>
+</body>
+
+</html>

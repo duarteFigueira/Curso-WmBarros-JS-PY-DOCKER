@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercicio 5</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <header class="header-main">
+      <a href="index.html">
+        <h1>Lógica de programação com JavaScript</h1>
+      </a>
+    </header>
+    <main class="main-content">
+      <h2>Exercício 5</h2>
+      <p>
+        Crie um botão em HTML. No atributo (evento) onclick desse botão, chame
+        uma função em JavaScript, com o nome “somar”, no qual deverá ser
+        realizado a soma de dois números fixos (por exemplo, 10 + 5) e exiba o
+        resultado dessa soma em um alert().
+      </p>
+      <div class="module-list">
+        <a href="exercicio_5.html">Mostrar calculo!</a>
+      </div>
+      <button type="submit" class="btn success" onclick="somar()">
+        Calcular
+      </button>
+    </main>
+    <script>
+      let numero1 = 10;
+      let numero2 = 5;
+
+      alert(
+        "Aperte no botão para ver o resultado do calculo entre: " +
+          numero1 + " + " +numero2,
+      );
+
+      function somar() {
+        const resultado = numero1 + numero2;
+        alert("O resultado é: " + resultado);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 4 </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 4 - Calcular IMC com classificação por cor</h2>
+        <p> • Crie dois inputs numéricos: peso (kg) e altura (m), e um botão “Calcular IMC”.
+            Use addEventListener para associar a ação ao botão. Calcule o IMC: imc = peso / (altura * altura).
+            <br>
+            • Exiba o resultado em um p id="resultado Imc", com duas casas decimais.
+            <br>
+            • Aplique cor conforme a classificação:
+            <br>
+            IMC < 18.5 → texto “Abaixo do peso” em laranja <br>
+                18.5 ≤ IMC < 25 → “Peso normal” em verde <br>
+                    25 ≤ IMC < 30 → “Sobrepeso” em “cinza” <br>
+                        IMC ≥ 30 → “Obesidade” em vermelho <br>
+        </p>
+        <hr>
+
+        <div class="form-group">
+            <label for="peso_usuario">Informe seu Peso:</label>
+            <input type="text" id="peso_usuario" placeholder="Digite seu peso aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="altura_usuario">Informe sua altura:</label>
+            <input type="text" id="altura_usuario" placeholder="Digite aqui sua altura...">
+        </div>
+
+        <button type="submit" class="btn success" id="btn_calcular">Calcular IMC</button>
+        <p id="resultadoImc"> </p>
+    </main>
+    <script>
+        const btnCalcular = document.getElementById("btn_calcular")
+        const msgImc = document.getElementById("resultadoImc")
+
+        btnCalcular.addEventListener("click", () => {
+            const pesoUsuario = document.getElementById("peso_usuario").value.trim()
+            const alturaUsuario = document.getElementById("altura_usuario").value.trim()
+
+            if (pesoUsuario === "" || alturaUsuario === "") {
+                alert("Preencha todos os campos!")
+            } else if (isNaN(pesoUsuario) || isNaN(alturaUsuario) || pesoUsuario <= 0 || alturaUsuario <= 0) {
+                alert("Preencha todos os campos com apenas numeros, e valores maiores que 0!")
+            } else {
+                const peso = Number(pesoUsuario)
+                const altura = Number(alturaUsuario)
+
+                const imc = peso / (altura * altura)
+                const imcFormatado = imc.toFixed(2)
+                if (imc < 18.5) {
+                    msgImc.innerHTML = `IMC: ${imcFormatado}. Abaixo do peso!`
+                    msgImc.style.color = "orange"
+                } else if (imc >= 18.5 && imc < 25) {
+                    msgImc.innerHTML = `IMC: ${imcFormatado}. Peso Saúdavel!`
+                    msgImc.style.color = "green"
+                } else if (imc >= 25 && imc < 30) {
+                    msgImc.innerHTML = `IMC: ${imcFormatado}. Acima do peso!`
+                    msgImc.style.color = "grey"
+                } else {
+                    // msgImc.innerHTML = `IMC = ${imc.toFixed(2)}. Obesidade grave!`
+                    msgImc.innerHTML = `IMC: ${imcFormatado}. Obesidade grave!`
+                    msgImc.style.color = "red"
+                }
+            }
+
+        })
+
+
+
+    </script>
+
+</body>
+
+</html>

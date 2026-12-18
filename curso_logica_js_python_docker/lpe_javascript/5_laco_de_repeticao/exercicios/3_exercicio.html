@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 3 </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exercicio 3 - Validação de Senha</h2>
+
+        <!-- <div class="form-group"> -->
+            <!-- <label for="senha">Digite sua Senha:</label> -->
+            <!-- <input type="text" id="senha" placeholder="Digite aui..."> -->
+        <!-- </div> -->
+
+        <button type="submit" class="btn success" id="btn_login">Login</button>
+        
+    </main>
+    <script>
+        const btnLogin = document.getElementById("btn_login")
+
+        btnLogin.addEventListener("click", () => {
+            const senha_correta = "senha123"
+
+            let senha_digitada = ""
+            let tentativas = ""
+            //Laço de Repetição!
+            while(senha_digitada != senha_correta && tentativas < 3){
+                senha_digitada = prompt("Digite a sua Senha:")
+
+                if (senha_digitada != senha_correta) {
+                    alert("Senha INCORRETA! Digite novamente!")
+                }
+                tentativas++
+            }
+            if (senha_digitada == senha_correta){
+                alert("Login realziado com SUCESSO!")
+            }else{
+                alert("Número máximos de tentativas atingido. Tente novamente mais tarde!")
+            }
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:5009/calcular-media
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"nome\": \"Gustavo\",\r
+
+    \    \"nt1\": 55,\r
+
+    \    \"nt2\": 60,\r
+
+    \    \"nt3\": 75,\r
+
+    \    \"nt4\": 90\r
+
+    }"
+order: 2000

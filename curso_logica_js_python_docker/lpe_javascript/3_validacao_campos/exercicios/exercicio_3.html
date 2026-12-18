@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercício 3 - VValidar Formulário de Reserva de Hotel</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Logica de Programação com JavaScript Nativo</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>3º Exercício - Validar Formulário de Reserva de Hotel</h2>
+        <div class="form-group">
+            <p>
+                Crie um formulário HTML com os campos: “Nome do hóspede”, “E-mail”,
+                “Telefone”, “Data de entrada”, “Data de saída”, “Quantidade de hóspedes”
+                e um select “Tipo de quarto” (com opção inicial vazia “-- selecione --” e
+                as opções: Pequeno, Médio, Grande). Adicione um botão com o texto
+                “Confirmar Reserva” e utilize addEventListener para associar a ação ao
+                botão. A função deverá verificar cada campo em ordem e, se encontrar
+                um vazio, exibir alert(), limpar o campo (ou select), focar nele e
+                encerrar. Caso todos estejam preenchidos, exibir um alert() de sucesso
+                na reserva e mostrar o resumo com todas as informações digitadas em
+                uma tag p (utilizar o innerHTML)
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="name">Digite o seu Nome:</label>
+            <input type="text" id="user_name" placeholder="Digite seu nome aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Digite o seu E-mail:</label>
+            <input type="email" id="user_email" placeholder="Digite o produto aqui..." />
+        </div>
+
+        <div class="form-group">
+            <label for="telefone">Digite seu telefone para contato:</label>
+            <input type="tel" id="user_tel" placeholder="Digite seu telefone (xx) xxxxx-xxxx..." />
+        </div>
+
+        <div class="form-group">
+            <label for="checkin">Digite a Data de Entrada:</label>
+            <input type="date" id="checkin" placeholder="dd/mm/aaaa" />
+        </div>
+
+        <div class="form-group">
+            <label for="checkout">Digite a Data de Saída:</label>
+            <input type="date" id="checkout" placeholder="dd/mm/aaaa" />
+        </div>
+        <div class="form-group">
+            <label for="quantidade">Digite a Quantidade de Hospedes:</label>
+            <input type="text" id="quantity" placeholder="Digite a quantidade aqui..." />
+        </div>
+
+        <div class="form-column-item">
+            <div class="form-group">
+                <label for="example3">Tamanho do Quarto</label>
+                <select id="room_size">
+                    <option value=""> -- Selecione --</option>
+                    <option value="pequeno">Pequeno</option>
+                    <option value="medio">Médio</option>
+                    <option value="grande">Grande</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" id="btn_confirmar_reserva" class="btn success">
+            Confirmar Reserva
+        </button>
+
+        <!-- 1. Tag <p> adicionada para receber o resumo via innerHTML -->
+        <p id="resumo_reserva"></p>
+    </main>
+
+    <script>
+        const btnconfirmarReserva = document.getElementById("btn_confirmar_reserva")
+        const validarEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        btnconfirmarReserva.addEventListener("click", () => {
+            // Variaveis para capturar o CAMPOS DE DADOS!
+            const userName = document.getElementById("user_name")
+            const userEmail = document.getElementById("user_email")
+            const userTel = document.getElementById("user_tel")
+            const userCheckin = document.getElementById("checkin")
+            const userCheckout = document.getElementById("checkout")
+            const userQtd = document.getElementById("quantity")
+            const roomSize = document.getElementById("room_size")
+            const pResumo = document.getElementById("resumo_reserva")
+
+            // Variáveis para receber os DADOS digitados nos Inputs!
+            const user_name = userName.value.trim()
+            const user_email = userEmail.value.trim()
+            const user_tel = userTel.value.trim()
+            const checkin = userCheckin.value.trim()
+            const checkout = userCheckout.value.trim()
+            const quantity = userQtd.value.trim()
+            const room_size = roomSize.value.trim()
+
+            if (user_name === "") {
+                alert("Por favor preencha o campo obrigatório Nome!");
+                userName.value = ""
+                userName.focus()
+            } else if (user_email === "") {
+                alert("Por favor preencha o campo obrigatório E-mail!")
+                userEmail.value = ""
+                userEmail.focus()
+            } else if (!validarEmail.test(user_email)) {
+                alert("Por favor preencha corretamente o campo E-MAIL!");
+                userEmail.value = "";
+                userEmail.focus();
+            } else if (user_tel === "") {
+                alert("Por favor preencha o campo obrigatório Telefone!");
+                userTel.value = ""
+                userTel.focus()
+            } else if (isNaN(user_tel)) {
+                alert("Por favor preencha corretamente o campo telefone, somente caracteres numéricos!")
+                userTel.value = ""
+                userTel.focus()
+            } else if (checkin === "") {
+                alert("Por favor selecione uma data de entrada!")
+                userCheckin.value = ""
+                userCheckin.focus()
+            } else if (checkout === "") {
+                alert("Por favor selecione uma data de saída")
+                userCheckout.value = ""
+                userCheckout.focus()
+            } else if (quantity === "") {
+                alert("Por favor informe a quantidade de hóspedes!")
+                userQtd.value = ""
+                userQtd.focus()
+            } else if (isNaN(quantity)) {
+                alert("Por favor preencha o campo corretamente, somente com carecteres numéricos!")
+                userQtd.value = ""
+                userQtd.focus()
+            } else if (room_size === "") {
+                alert("Por favor selecione o tamanho do quarto que deseja!")
+                roomSize.value = ""
+                roomSize.focus()
+            } else {
+                // const resumo = `Parabéns sua reserva foi concluida com sucesso!\n\n` +
+                //     `Nome: ${user_name}\n` +
+                //     `Email: ${user_email}\n` +
+                //     `Telefone: ${user_tel}\n` +
+                //     `Data de Entrada: ${checkin}\n` +
+                //     `Data de Saída: ${checkout}\n` +
+                //     `Quantida de Hóspedes: ${quantity}\n` +
+                //     `Tamanho do Quarto: ${room_size}`
+                // alert(resumo)
+                
+                // 2. Alert avisando o sucesso da reserva
+                alert("Reserva concluída com sucesso!");
+
+                // 3. Formatação usando tags <br> e inserção com innerHTML na tag <p>
+                pResumo.innerHTML = 
+                    `<strong>Parabéns, sua z foi concluída com sucesso!</strong><br><br>` +
+                    `<strong>Nome:</strong> ${user_name}<br>` +
+                    `<strong>E-mail:</strong> ${user_email}<br>` +
+                    `<strong>Telefone:</strong> ${user_tel}<br>` +
+                    `<strong>Data de Entrada:</strong> ${checkin}<br>` +
+                    `<strong>Data de Saída:</strong> ${checkout}<br>` +
+                    `<strong>Quantidade de Hóspedes:</strong> ${quantity}<br>` +
+                    `<strong>Tamanho do Quarto:</strong> ${room_size}`;
+            }
+        })
+    </script>
+</body>
+
+</html>

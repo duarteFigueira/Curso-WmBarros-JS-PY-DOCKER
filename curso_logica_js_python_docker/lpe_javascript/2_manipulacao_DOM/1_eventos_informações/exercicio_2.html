@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2 - Pegando informações do produto </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de Programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 2 - Manipulação de DOM</h2>
+        <p>
+            Crie um formulário HTML com os seguintes campos: nome do produto, preço e quantidade em estoque.
+            Adicione um botão com o evento onclick que chame uma função JavaScript com o nome “mostrarProduto”.
+            A função deverá capturar o valor de cada campo do formulário e exibi-los em um alert() com as informações
+            concatenadas.
+            O conteúdo do alert() deve ser formatado para ter uma quebra de linha (\n) a cada informação
+        </p>
+        <div class="form-group">
+            <label for="product_name">Produto:</label>
+            <input type="text" id="product_name" placeholder="Digite o nome do produto...">
+        </div>
+
+        <div class="form-group">
+            <label for="price">Preço:</label>
+            <input type="text" id="product_price" placeholder="Digite o nome do produto...">
+        </div>
+
+        <div class="form-group">
+            <label for="stock_quantity">Quantidade em Estoque:</label>
+            <input type="text" id="stock_quantity" placeholder="Digite a quantidade em estoque do produto...">
+        </div>
+
+        <button type="submit" id="show_data" class="btn success" onclick="mostrarProduto()">Mostrar</button>
+    </main>
+    <script>
+        function mostrarProduto() {
+            const product = document.getElementById("product_name").value
+            const price = document.getElementById("product_price").value
+            const stock = document.getElementById("stock_quantity").value
+            alert(`Produto: ${product} \nPreço: R$ ${price} \nQuantidade em Estoque: ${stock}.`)
+        }
+    </script>
+</body>
+
+</html>

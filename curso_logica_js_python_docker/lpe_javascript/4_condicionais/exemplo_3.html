@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 2 - Calcular valores</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 3 - Condicionais com Operadores</h2>
+        <div class="form-columns">
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="primeira_nota">Primeira Nota</label>
+                    <input type="text" id="primeira_nota" placeholder="Digite A primeira Nota ...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="segunda_nota">Segunda Nota</label>
+                    <input type="text" id="segunda_nota" placeholder="Digite a segunda Nota ...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="terceira_nota">Tercerira Nota</label>
+                    <input type="text" id="terceira_nota" placeholder="Digite a terceira Nota ...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="terceira_nota">Quarta Nota</label>
+                    <input type="text" id="quarta_nota" placeholder="Digite a quarta Nota ...">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" id="btn_verificar_media" class="btn success">Verificar Média</button>
+
+        <p id="msgMostrar"></p>
+    </main>
+
+    <script>
+        const btnverificarMedia = document.getElementById("btn_verificar_media")
+        const msgMostrar = document.getElementById("msg")
+
+        btnverificarMedia.addEventListener("click", () => {
+            // Operadores Logicos :
+            // && = E 
+            // || = ou
+            // ! = negação
+
+            let primeiraNota = document.getElementById("primeira_nota").value.trim()
+            let segundaNota = document.getElementById("segunda_nota").value.trim()
+            let terceiraNota = document.getElementById("terceira_nota").value.trim()
+            let quartaNota = document.getElementById("quarta_nota").value.trim()
+
+            if (primeiraNota === "" || segundaNota === "" || terceiraNota === "" || quartaNota === "") {
+                alert("Por favor preencha todos os campos com as respectivas notas!")
+            } else if (isNaN(primeiraNota) || isNaN(segundaNota) || isNaN(terceiraNota) || isNaN(quartaNota)) {
+                alert("Por favor preencha corretamente os campos NOTAS,somente caracteres numéricos")
+            } else {
+                primeiraNota = Number(primeiraNota)
+                segundaNota = Number(segundaNota)
+                terceiraNota = Number(terceiraNota)
+                quartaNota = Number(quartaNota)
+
+                if (primeiraNota < 0 || primeiraNota > 100) {
+                    alert("Primeira Nota invalida, digite uma nota entre 0 e 100!")
+                } else if (segundaNota < 0 || segundaNota > 100) {
+                    alert("Segunda Nota invalida, digite uma nota entre 0 e 100!")
+                } else if (terceiraNota < 0 || terceiraNota > 100) {
+                    alert("Terceira Nota invalida, digite uma nota entre 0 e 100!")
+                } else if (quartaNota < 0 || quartaNota > 100) {
+                    alert("Quarta Nota invalida, digite uma nota entre 0 e 100!")
+                }else {
+                    const media = (primeiraNota + segundaNota + terceiraNota + quartaNota) / 4
+
+                    if (media >= 0 && media < 40) {
+                        msgMostrar.innerHTML = `${media} - REPROVADO!`
+                        msgMostrar.style.color = "red"
+                    }else if (media >= 40 && media < 60) {
+                        msgMostrar.innerHTML = `${media}  - EXAME!`
+                        msgMostrar.style.color = "orange"
+                    }else if (media >=60) { 
+                        msgMostrar.innerHTML = `${media} - APROVADO!`
+                        msgMostrar.style.color = "green"
+                    }
+
+                }
+            }
+        })
+    </script>
+
+</body>
+
+</html>

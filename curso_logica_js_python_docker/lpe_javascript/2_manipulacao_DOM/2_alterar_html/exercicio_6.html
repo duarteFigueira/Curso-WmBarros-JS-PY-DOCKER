@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 6</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exercício 6 - Alterar o HTML</h2>
+        <p id="change_size">
+            Crie um parágrafo com o texto “Aumente ou diminua meu tamanho”. Adicione dois botões: “Aumentar” e
+            “Diminuir”.
+            Utilize addEventListener para associar as ações aos botões.
+            O botão “Aumentar” deverá aumentar a fonte do parágrafo em 2px, enquanto o botão “Diminuir” deverá reduzir
+            em 2px. 
+        </p>
+        <button type="submit" id="btn_increase" class="btn success">Aumentar</button>
+        <button type="submit" id="btn_decrease" class="btn success">Diminuir</button>
+
+    </main>
+    <script>
+        // 1. Tamanho inicial
+        let size = 14
+        // 2. Seleção dos elementos do DOM
+        const btnIncrease = document.getElementById("btn_increase")
+        const btnDescrease = document.getElementById("btn_decrease")
+        const changeSize = document.getElementById("change_size")
+
+        // 3. Evento para AUMENTAR
+        btnIncrease.addEventListener("click", () => {
+            size += 2//(size = size + 2) Atualiza a variável somando 2 
+            changeSize.style.fontSize = size + 'px'// Aplica o novo tamanho
+        })
+        btnDescrease.addEventListener("click", () => {
+            size -= 2//(size = size - 2) Atualiza a variável diminuindo 2
+            changeSize.style.fontSize = size + 'px'// Aplica o novo tamanho        
+        })
+    </script>
+</body>
+
+</html> 

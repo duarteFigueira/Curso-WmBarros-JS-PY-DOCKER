@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 4 </title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 4 - FOREACH </h2>
+
+        <div class="form-group">
+            <label for="lista"> Digite itens separados por vírgula</label>
+            <input type="text" id="lista" placeholder="Ex: maça, laranja, uva...">
+        </div>
+        <p id="msg_foreach"></p>
+
+        <button type="submit" class="btn success" id="btn_repetir">Mostrar Lista</button>
+    </main>
+    <script>
+        // Todo Laço de Repetição foreach precisa ser executado junto com uma variável array ou objeto de dados!
+        // Toda variável Array é organizada por casas numéricas, iniciando do valor 0!
+        //Variável Array salva em sua estrutura vários dados de uma única vez!
+        const btnRepetir = document.getElementById("btn_repetir")
+        const msgForeach = document.getElementById("msg_foreach")
+
+        btnRepetir.addEventListener("click", () => {
+            const valor_de_entrada = document.getElementById("lista").value
+
+            if (valor_de_entrada.trim() === "") {
+                msgForeach.innerHTML = "Preencher campo obrigatório!"
+                return
+            } else {
+                //Declarando uma Variável Array para execução do foreach
+                const arrayDados = valor_de_entrada.split(",")
+
+                let resultado = ""
+
+                arrayDados.forEach((item, index) => {
+                    resultado += `Item ${index + 1}: ${item.trim()} <br> `
+
+                })
+                msgForeach.innerHTML = resultado
+            }
+        })
+    </script>
+</body>
+
+</html>

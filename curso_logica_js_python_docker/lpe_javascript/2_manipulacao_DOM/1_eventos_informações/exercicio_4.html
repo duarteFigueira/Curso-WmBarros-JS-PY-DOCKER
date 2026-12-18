@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 4 - Capturando informações de uma empresa</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de Programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 4 - Manipulação de DOM</h2>
+        <p>Crie um formulário HTML com os seguintes campos: um para digitar o nome da empresa, um outro para digitar o
+            CNPJ,
+            um outro para digitar o nome do responsável, um outro para digitar o telefone e outro para digitar a
+            quantidade de funcionários.
+            Adicione um botão escrito “Mostrar Dados empresa”. Utilize o addEventListener para adicionar o evento click
+            ao botão.
+            A função chamada no clique deve capturar os valores digitados nos inputs e exibi-los em um alert() com
+            quebra de linha entre cada informação.
+        </p>
+
+        <div class="form-group">
+            <label for="company-name">Nome da Empresa:</label>
+            <input type="text" id="company_name" placeholder="Digite o nome da empresa...">
+        </div>
+
+        <div class="form-group">
+            <label for="CNPJ">CNPJ:</label>
+            <input type="text" id="cnpj" placeholder="Digite o CNPJ da empresa...">
+        </div>
+
+        <div class="form-group">
+            <label for="manager-name">Responsável da Empresa:</label>
+            <input type="text" id="manager_name" placeholder="Digite o nome do responsável pela empresa...">
+        </div>
+
+        <div class="form-group">
+            <label for="phone-number">Telefone da Empresa:</label>
+            <input type="text" id="phone_number" placeholder="(xx) xxxx-xxxx">
+        </div>
+
+        <div class="form-group">
+            <label for="employee-count">Quantidade de Funcionários da Empresa:</label>
+            <input type="text" id="employee_count" placeholder="Digite o numero de funcionários...">
+        </div>
+
+        <button type="submit" id="show_company_data" class="btn success">Mostrar Dados da Empresa</button>
+    </main>
+    <script>
+        const btnMostrar = document.getElementById("show_company_data");
+
+        btnMostrar.addEventListener("click", () => {
+            const companyName = document.getElementById("company_name").value
+            const CNPJ = document.getElementById("cnpj").value
+            const managerName = document.getElementById("manager_name").value
+            const phoneNumber = document.getElementById("phone_number").value
+            const employeeCount = document.getElementById("employee_count").value
+            //alert(`Nome da Empresa: ${companyName} \nCNPJ: ${CNPJ} \nRespnsável da Empresa: ${managerName} \nTelefone: ${phoneNumber} \nQuantidade de Funcionários: ${employeeCount}. `)
+            const mensagem = [
+                `Nome da Empresa: ${companyName}`,
+                `CNPJ: ${CNPJ}`,
+                `Responsável da Empresa: ${managerName}`,
+                `Telefone: ${phoneNumber}`,
+                `Quantidade de Funcionários: ${employeeCount}`
+            ].join('\n');
+
+            alert(mensagem);
+        })
+    </script>
+</body>
+
+</html>

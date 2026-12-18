@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio 1 </title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header class="header-main">
+        <a href="../index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+    <main class="main-content">
+        <h2>Exercício 1 - Comparar duas idades. </h2>
+
+        <div class="form-group">
+            <div>
+                <label for="nome_1">Digite o nome da primeira pessoa:</label>
+                <input type="text" id="nome_1" placeholder="Digite aqui...">
+            </div>
+
+            <div class="form-group">
+                <label for="idade_1">Digite a idade da primeira pessoa:</label>
+                <input type="text" id="idade_1" placeholder="Digite aqui...">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div>
+                <label for="nome_2">Digite o nome da segunda pessoa:</label>
+                <input type="text" id="nome_2" placeholder="Digite aqui...">
+            </div>
+
+            <div class="form-group">
+                <label for="idade_2">Digite a idade da segunda pessoa:</label>
+                <input type="text" id="idade_2" placeholder="Digite aqui...">
+            </div>
+        </div>
+
+        <button type="submit" class="btn success" id="btn_comparar">Comparar Idades</button>
+
+        <p id="msg_resultado"></p>
+    </main>
+    <script>
+        const btnComparar = document.getElementById("btn_comparar")
+        const msg = document.getElementById("msg_resultado")
+
+        btnComparar.addEventListener("click", () => {
+            const nome1 = document.getElementById("nome_1").value.trim()
+            const idade1 = document.getElementById("idade_1").value.trim()
+            const nome2 = document.getElementById("nome_2").value.trim()
+            const idade2 = document.getElementById("idade_2").value.trim()
+
+            if (nome1 === "") {
+                alert("Por favor preencher o campo Nome da primeira pessoa!")
+                nome1.value = ""
+                nome1.focus()
+            } else if (idade1 === "") {
+                alert("Por favor preencher o campo Idade da primeira pessoa!")
+                idade1.value = ""
+                idade1.focus()
+            } else if (isNaN(idade1)) {
+                alert("Preencher primeiro campo IDADE somente com carecteres NUMÉRICOS!")
+                idade1.value = ""
+                idade1.focus()
+            } else if (nome2 === "") {
+                alert("Por favor preencher campo Nome da segunda pessoa!")
+                nome2.value = ""
+                nome2.focus()
+            } else if (idade2 === "") {
+                alert("Por favor preencher campo Idade da segunda pessoa!")
+                idade2.value = ""
+                idade2.focus()
+            } else if (isNaN(idade2)) {
+                alert("Preencher segundo campo IDADE somente com carecteres NUMÉRICOS!")
+                idade2.value = ""
+                idade2.focus()
+            } else {
+                if (Number(idade1) > Number(idade2)) {
+                    msg.innerHTML = `${nome1} é mais velho que ${nome2}, com ${idade1} anos de idade.`
+                } else if (Number(idade2) > Number(idade1)) {
+                    msg.innerHTML = `${nome2} é mais velho que ${nome1}, com ${idade2} anos de idade.`
+                } else {
+                    msg.innerHTML = `${nome1} e ${nome2}, tem a mesma idade.`
+                }
+            }
+        })
+
+    </script>
+
+</body>
+
+</html>

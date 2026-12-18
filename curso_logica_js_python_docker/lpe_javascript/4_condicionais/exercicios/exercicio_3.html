@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercicio 3</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+
+<body>
+  <header class="header-main">
+    <a href="../index.html">
+      <h1>Lógica de programação com JavaScript</h1>
+    </a>
+  </header>
+  <main class="main-content">
+    <h2>Exercício 3 - Validação de Velocidade na Rodovia.</h2>
+    <div class="form-group">
+      <label for="velocidade">Digite aqui a velocidade:</label>
+      <input type="text" id="velocidade" placeholder="Digite aqui...">
+    </div>
+
+    <button type="submit" class="btn success" id="btn_checar">Checar Velocidade</button>
+  </main>
+  <script>
+    const btnChecar = document.getElementById("btn_checar")
+
+    btnChecar.addEventListener("click", () => {
+      const velocidade = document.getElementById("velocidade").value.trim()
+
+      if (velocidade == "") {
+        alert("Preencha o campo velocidade!")
+        velocidade.value = ""
+        velocidade.focus()
+      } else if (isNaN(velocidade)) {
+        alert("Preencha o campo somente com caracteres NUMÉRICOS!")
+        velocidade.value = ""
+        velocidade.focus()
+      } else {
+        if (Number(velocidade) > 110) {
+          alert("Acima da Velocidade!")
+        } else if (Number(velocidade) < 40) {
+          alert("Abaixo do mínimo!")
+        } else {
+          alert("Velocidade dentro do esperado!")
+        }
+      } if (Number(velocidade) != 60) {
+        alert("Diferente da velocidade de referência 60 km/h!")
+      }
+      })
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:5009/calcular-vezes
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"num1\": 20,\r
+
+    \    \"num2\": 10\r
+
+    }"
+order: 3000

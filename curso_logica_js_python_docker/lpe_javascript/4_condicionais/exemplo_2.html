@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 2 - Calcular valores</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="header-main">
+        <a href="index.html">
+            <h1>Lógica de programação com JavaScript</h1>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 2 - Operadores Lógicos!</h2>
+        <div class="form-columns">
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="primeiro_numero">Primeiro Numero</label>
+                    <input type="text" id="primeiro_numero" placeholder="Digite o primeiro numero ...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="segundo_numero">Segundo Numero</label>
+                    <input type="text" id="segundo_numero" placeholder="Digite o segundo numero ...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                    <label for="terceiro_numero">Terceriro Numero</label>
+                    <input type="text" id="terceiro_numero" placeholder="Digite o terceiro numero ...">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" id="btn_verificar_intervalo" class="btn success">Verificar Intervalo</button>
+
+        <p id="msg"></p>
+    </main>
+
+    <script>
+        const btnverificarIntervalo = document.getElementById("btn_verificar_intervalo")
+        const msgMostrar = document.getElementById("msg")
+
+        btnverificarIntervalo.addEventListener("click", () => {
+            // Operadores Logicos :
+            // && = E 
+            // || = ou
+            // ! = negação
+
+            const primeiroNumero = document.getElementById("primeiro_numero").value.trim()
+            const segundoNumero = document.getElementById("segundo_numero").value.trim()
+            const terceiroNumero = document.getElementById("terceiro_numero").value.trim()
+
+            if (primeiroNumero === "" || segundoNumero === "" || terceiroNumero === "") {
+                alert("Por favor preencha todos os campos obrigatórios!")
+                primeiroNumero.value = ""
+                primeiroNumero.focus()
+                segundoNumero.value = ""
+                segundoNumero.focus()
+                terceiroNumero.value = ""
+                terceiroNumero.focus()
+            } else if (isNaN(primeiroNumero) || isNaN(segundoNumero) || isNaN(terceiroNumero)) {
+                alert("Preencha os campos corretamente, usando somente caracteres numéricos!")
+                primeiroNumero.value = ""
+                primeiroNumero.focus()
+                segundoNumero.value = ""
+                segundoNumero.focus()
+                terceiroNumero.value = ""
+                terceiroNumero.focus()
+            } else {
+                if(Number(segundoNumero) >= Number(primeiroNumero) && Number(segundoNumero) <= Number(terceiroNumero)) {
+                    msgMostrar.innerHTML = ` O numero ${segundoNumero} está entre o valor ${primeiroNumero} e ${terceiroNumero}` 
+                }else{
+                    msgMostrar.innerHTML = ` O numero ${segundoNumero} NÃO está entre o valor ${primeiroNumero} e ${terceiroNumero}`
+                }
+            }
+        })
+    </script>
+
+</body>
+</html>
